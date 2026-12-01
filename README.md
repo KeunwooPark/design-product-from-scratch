@@ -29,3 +29,8 @@ and published to GitHub Pages by `.github/workflows/pages.yml` on every push
 to `main`. It serves every language folder plus `img/` and `pdf/`, so after
 changing figures or text, rebuild and commit `make figures` / `make pdf`
 for the site to pick them up.
+
+Every page carries Open Graph tags (title, description, image) for link
+previews. The image is `img/<lang>/og.png`, built from `site/og.tex` by
+`make og` and committed. The tags need absolute URLs, so the site's address
+is `SITE_URL` in the Makefile; change it if the site moves.

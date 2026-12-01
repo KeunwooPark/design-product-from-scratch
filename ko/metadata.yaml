@@ -20,6 +20,7 @@ toc-title: 차례           # heading of the book's table of contents
 # Website (`make site`, see site/).
 language-name: 한국어
 site-description: 사용자 중심으로 제품을 디자인하는 방법을 설명하는 소책자.
+site-locale: ko_KR  # og:locale of the link preview
 site-read: 읽기
 site-pdf: PDF 받기 (A5)
 site-prev: 이전

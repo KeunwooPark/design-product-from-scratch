@@ -14,6 +14,8 @@
 #                   for the website: A5 interior with the covers, committed
 #   make site    -> build/site/, the website (GitHub Pages): every language
 #                   folder as HTML, plus img/ and pdf/. Needs only pandoc.
+#   make og      -> img/<l>/og.png, the website's link-preview image
+#                   (Open Graph), from site/og.tex, for every language folder
 #   make pages   -> print the interior page count
 #   make figures -> img/<l>/<name>.pdf (print) + img/<l>/<name>.png (Markdown)
 #                   from figures/<name>.tex, for every language <l> in FIGURE_LANGS
@@ -44,7 +46,7 @@ FIGURE_LANGS := ko en
 FIGURES := $(patsubst %,img/$(lang)/%.pdf,$(FIGURE_NAMES))
 ALL_FIGURES := $(foreach l,$(FIGURE_LANGS),$(patsubst %,img/$(l)/%.pdf,$(FIGURE_NAMES)))
 
-.PHONY: all book book-a5 cover cover-a5 cover-split cover-a5-split guides pages figures pdf site clean
+.PHONY: all book book-a5 cover cover-a5 cover-split cover-a5-split guides pages figures pdf og site clean
 
 all: book cover
 
@@ -190,6 +192,21 @@ $(PDF): $(OUT)/ebook.pdf
 SITE := $(BUILD)/site
 SITE_LANGS := $(patsubst %/metadata.yaml,%,$(wildcard */metadata.yaml))
 SITE_DEPS := site/template.html site/site.lua site/landing.html site/landing.lua site/style.css
+# Where the site is published. Link previews (Open Graph) need absolute URLs.
+SITE_URL ?= https://keunwoopark.github.io/design-product-from-scratch
+# The repository, linked from each language's front page.
+REPO_URL ?= https://github.com/KeunwooPark/design-product-from-scratch
+
+# Link-preview image, 1200x630, committed like the figure PNGs. Two runs
+# place the overlay.
+og: $(patsubst %,img/%/og.png,$(SITE_LANGS))
+img/%/og.png: site/og.tex %/cover-text.tex | $(BUILD)
+	@mkdir -p $(BUILD)/og/$* img/$*
+	xelatex -interaction=nonstopmode -halt-on-error -output-directory=$(BUILD)/og/$* \
+	  -jobname=og "\def\coverlang{$*}\input{site/og.tex}" >/dev/null
+	xelatex -interaction=nonstopmode -halt-on-error -output-directory=$(BUILD)/og/$* \
+	  -jobname=og "\def\coverlang{$*}\input{site/og.tex}" >/dev/null
+	pdftocairo -png -scale-to-x 1200 -scale-to-y 630 -singlefile $(BUILD)/og/$*/og.pdf img/$*/og
 
 site: $(SITE_DEPS)
 	rm -rf $(SITE)
@@ -200,12 +217,15 @@ site: $(SITE_DEPS)
 	    out=$$(basename $$f .md); [ $$out = README ] && out=index; \
 	    pandoc $$f --from markdown --to html5 --standalone --wrap=none \
 	      --metadata-file $$l/metadata.yaml \
+	      --metadata site-url=$(SITE_URL) \
+	      --metadata repo-url=$(REPO_URL) \
 	      --lua-filter site/site.lua --template site/template.html \
 	      -o $(SITE)/$$l/$$out.html; \
 	  done; \
 	  echo "site: $$l ($$(ls $(SITE)/$$l | wc -l) pages)"; \
 	done
 	pandoc site/landing.md --from markdown --to html5 --standalone --wrap=none \
+	  --metadata site-url=$(SITE_URL) \
 	  --lua-filter site/landing.lua --template site/landing.html -o $(SITE)/index.html
 	cp site/style.css $(SITE)/
 	cp -r img $(SITE)/img

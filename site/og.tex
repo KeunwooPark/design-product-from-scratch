@@ -1,0 +1,49 @@
+% Link-preview image for the website (Open Graph `og:image`): a 1200x630
+% card with the front cover's title, cycle diagram and author.
+% The words and fonts come from <lang>/cover-text.tex, like book/cover.tex.
+%
+% Build with the Makefile: `make og` -> img/<lang>/og.png for every language.
+\providecommand\coverlang{ko}
+
+\documentclass{article}
+% 1200x630 px drawn as 200x105 mm (1 mm = 6 px).
+\usepackage[paperwidth=200mm, paperheight=105mm, margin=0pt]{geometry}
+\usepackage{fontspec}
+% fonts, \bookauthor, \fronttitle, \cycle...
+\input{\coverlang/cover-text}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{bg}{HTML}{F9DD28}   % --accent in site/style.css
+\definecolor{ink}{HTML}{1C1B19}  % --ink
+
+\pagestyle{empty}
+\begin{document}
+\begin{tikzpicture}[remember picture, overlay, x=1mm, y=1mm,
+    shift={(current page.south west)}]
+  \fill[bg] (0,0) rectangle (200,105);
+
+  \node[anchor=north west, align=left, inner sep=0, text=ink,
+        font=\sffamily\bfseries\fontsize{30}{42}\selectfont]
+    at (16, 89) {\fronttitle};
+
+  \node[anchor=south west, inner sep=0, text=ink,
+        font=\sffamily\fontsize{14}{18}\selectfont]
+    at (16, 16) {\bookauthor};
+
+  % design -> build -> evaluate cycle (same as book/cover.tex)
+  \begin{scope}[shift={(148,47)}, line width=1pt, draw=ink,
+                every node/.style={text=ink}]
+    \def\R{29}
+    \foreach \a/\t in {90/\cycledesign, -30/\cyclebuild, 210/\cycleevaluate}
+      \draw (\a:\R) circle (12)
+        node[font=\sffamily\bfseries\fontsize{10.5}{13}\selectfont] {\t};
+    \foreach \s/\e in {64/-4, -56/-124, 184/116}
+      \draw[-{Stealth[length=2.8mm,width=2.2mm]}]
+        (\s:\R) arc[start angle=\s, end angle=\e, radius=\R];
+    \node[align=center, font=\sffamily\fontsize{9}{11.5}\selectfont]
+      at (0,0) {\cyclecenter};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

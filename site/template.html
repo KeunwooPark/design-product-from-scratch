@@ -11,6 +11,30 @@ $endif$
 $if(site-description)$
 <meta name="description" content="$site-description$">
 $endif$
+$if(is-index)$
+<meta property="og:type" content="website">
+<meta property="og:title" content="$book-title$">
+$else$
+<meta property="og:type" content="article">
+<meta property="og:title" content="$pagetitle$ · $book-title$">
+$endif$
+<meta property="og:site_name" content="$book-title$">
+$if(site-description)$
+<meta property="og:description" content="$site-description$">
+$endif$
+$if(og-url)$
+<meta property="og:url" content="$og-url$">
+$endif$
+$if(site-locale)$
+<meta property="og:locale" content="$site-locale$">
+$endif$
+$if(og-image)$
+<meta property="og:image" content="$og-image$">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="$book-title$">
+<meta name="twitter:card" content="summary_large_image">
+$endif$
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../style.css">
 $for(other-languages)$
@@ -25,6 +49,11 @@ $endfor$
 $for(other-languages)$
     <a href="$other-languages.href$" hreflang="$other-languages.lang$" lang="$other-languages.lang$">$other-languages.label$</a>
 $endfor$
+$if(is-index)$
+$if(repo-url)$
+    <a href="$repo-url$">GitHub</a>
+$endif$
+$endif$
 $if(pdf)$
     <a class="pdf" href="$pdf$" download>$site-pdf$</a>
 $endif$

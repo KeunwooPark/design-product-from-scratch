@@ -1,7 +1,8 @@
 -- Pandoc filter for the site's front page (`make site`): one entry per
 -- language folder (a folder with metadata.yaml and README.md), with its
 -- title, author, a link to read it, and its reading PDF when it exists.
--- Sets `languages` (and `lang`, `pagetitle` from the first language) for
+-- Sets `languages` (and `lang`, `pagetitle`, `description` and the link
+-- preview's `og-url`, `og-image`, `site-locale` from the first language) for
 -- site/landing.html.
 
 local stringify = pandoc.utils.stringify
@@ -52,6 +53,7 @@ function Pandoc(doc)
       pdf = exists(pdf) and pdf or "",
       ["pdf-label"] = stringify(m["site-pdf"] or "PDF"),
       ["language-name"] = stringify(m["language-name"] or d),
+      locale = stringify(m["site-locale"] or ""),
     }))
   end
   doc.meta.languages = langs
@@ -59,6 +61,17 @@ function Pandoc(doc)
     doc.meta.lang = langs[1].lang
     doc.meta.pagetitle = langs[1].title
     doc.meta["multilingual"] = #langs > 1
+    doc.meta.description = langs[1].description
+    doc.meta["site-locale"] = langs[1].locale
+    -- link previews need absolute URLs
+    local site_url = stringify(doc.meta["site-url"] or ""):gsub("/+$", "")
+    if site_url ~= "" then
+      doc.meta["og-url"] = site_url .. "/"
+      local og = "img/" .. stringify(langs[1].lang) .. "/og.png"
+      if exists(og) then
+        doc.meta["og-image"] = site_url .. "/" .. og
+      end
+    end
   end
   return doc
 end

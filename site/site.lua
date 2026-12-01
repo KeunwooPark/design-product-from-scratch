@@ -10,6 +10,9 @@
 --     nav, prev, next                   the chapter list and its neighbours
 --     other-languages                   the same page in the other languages
 --     pdf                               the reading PDF, when it exists
+--     og-url, og-image                  absolute URLs for link previews (Open
+--                                       Graph), when `site-url` is given; the
+--                                       image is img/<lang>/og.png (`make og`)
 --   Languages are the folders with a metadata.yaml and a README.md, so a new
 --   language shows up without changing this file.
 -- * Images load lazily.
@@ -154,6 +157,17 @@ function Pandoc(doc)
   local pdf = "pdf/design-product-from-scratch-" .. dir .. ".pdf"
   if exists(pdf) then
     meta.pdf = "../" .. pdf
+  end
+
+  -- link previews need absolute URLs
+  local site_url = stringify(meta["site-url"] or ""):gsub("/+$", "")
+  if site_url ~= "" then
+    local page = html_name(name)
+    meta["og-url"] = site_url .. "/" .. dir .. "/" .. (page == "index.html" and "" or page)
+    local og = "img/" .. dir .. "/og.png"
+    if exists(og) then
+      meta["og-image"] = site_url .. "/" .. og
+    end
   end
 
   doc.meta = meta

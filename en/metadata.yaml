@@ -18,6 +18,7 @@ toc-title: Contents       # heading of the book's table of contents
 # Website (`make site`, see site/).
 language-name: English
 site-description: A short guide to designing products with a user-centered approach.
+site-locale: en_US  # og:locale of the link preview
 site-read: Read
 site-pdf: Download PDF (A5)
 site-prev: Previous
