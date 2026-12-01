@@ -56,3 +56,5 @@
 ## 저자
 
 - [박근우](https://kwpark.io/): 기계공학과 컴퓨터 과학을 전공하였고 대학원에서 인간-컴퓨터 상호작용 (Human-Computer Interaction, HCI)을 공부했다. 아직도 세상에는 좋은 소프트웨어가 부족하다고 생각한다. 메일 주소는 [keunwoopark.524@gmail.com](mailto:keunwoopark.524@gmail.com) 이다.
+
+참고로 이 소책자는 클로드(Claude)와 함께 작성하였다.

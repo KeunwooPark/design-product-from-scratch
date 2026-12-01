@@ -56,3 +56,5 @@ Anyone can email the author about what this booklet is missing. I plan to keep u
 ## Author
 
 - [Keunwoo Park](https://kwpark.io/): studied mechanical engineering and computer science, and studied Human-Computer Interaction (HCI) in graduate school. Still thinks the world is short on good software. Email: [keunwoopark.524@gmail.com](mailto:keunwoopark.524@gmail.com).
+
+For the record, this booklet was written together with Claude.
